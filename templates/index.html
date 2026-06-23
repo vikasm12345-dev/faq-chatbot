@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-content">
+                <div class="bot-avatar-header">🤖</div>
+                <div class="header-text">
+                    <h1>FAQ Assistant</h1>
+                    <p class="status"><span class="status-dot"></span> Online</p>
+                </div>
+            </div>
+            <button class="help-btn" onclick="showFAQs()" title="View all FAQs">❓</button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="bot-avatar">🤖</div>
+                <div class="message-content">
+                    <div class="message-bubble">
+                        <p>Hello! 👋 I'm your FAQ Assistant. I can help answer your questions about our products and services.</p>
+                        <p style="margin-top: 8px;">Type your question below or click ❓ to see all available topics!</p>
+                    </div>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suggested Questions -->
+        <div class="suggestions" id="suggestions">
+            <div class="suggestions-scroll">
+                <button class="suggestion-chip" onclick="sendSuggestion('What is your return policy?')">Return Policy</button>
+                <button class="suggestion-chip" onclick="sendSuggestion('How do I track my order?')">Track Order</button>
+                <button class="suggestion-chip" onclick="sendSuggestion('What payment methods do you accept?')">Payment Methods</button>
+                <button class="suggestion-chip" onclick="sendSuggestion('How long does shipping take?')">Shipping Time</button>
+                <button class="suggestion-chip" onclick="sendSuggestion('How do I contact customer support?')">Contact Support</button>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-area">
+            <div class="input-container">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    placeholder="Type your question here..." 
+                    autocomplete="off"
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Modal -->
+    <div class="modal-overlay" id="faqModal" onclick="closeFAQModal(event)">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>📋 Frequently Asked Questions</h2>
+                <button class="close-btn" onclick="closeFAQs()">✕</button>
+            </div>
+            <div class="modal-body" id="faqList">
+                <!-- FAQ items will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function addMessage(text, isUser, confidence = null, matchedQ = null) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+
+            if (isUser) {
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <p>${escapeHtml(text)}</p>
+                        </div>
+                        <span class="message-time">${getCurrentTime()}</span>
+                    </div>
+                    <div class="user-avatar">👤</div>
+                `;
+            } else {
+                let extraInfo = '';
+                if (matchedQ && confidence) {
+                    extraInfo = `
+                        <div class="match-info">
+                            <span class="match-label">📌 Matched:</span> ${escapeHtml(matchedQ)}<br>
+                            <span class="match-label">📊 Confidence:</span> ${confidence}
+                        </div>
+                    `;
+                }
+                messageDiv.innerHTML = `
+                    <div class="bot-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-bubble">
+                            <p>${escapeHtml(text)}</p>
+                            ${extraInfo}
+                        </div>
+                        <span class="message-time">${getCurrentTime()}</span>
+                    </div>
+                `;
+            }
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot-message typing-indicator-container';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="bot-avatar">🤖</div>
+                <div class="message-content">
+                    <div class="message-bubble typing-bubble">
+                        <div class="typing-indicator">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            addMessage(message, true);
+            input.value = '';
+
+            // Hide suggestions after first message
+            document.getElementById('suggestions').style.display = 'none';
+
+            addTypingIndicator();
+
+            fetch('/get_response', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: message })
+            })
+            .then(response => response.json())
+            .then(data => {
+                removeTypingIndicator();
+                addMessage(
+                    data.answer,
+                    false,
+                    data.confidence,
+                    data.matched_question
+                );
+            })
+            .catch(error => {
+                removeTypingIndicator();
+                addMessage('Sorry, something went wrong. Please try again.', false);
+                console.error('Error:', error);
+            });
+        }
+
+        function sendSuggestion(text) {
+            document.getElementById('userInput').value = text;
+            sendMessage();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function showFAQs() {
+            const modal = document.getElementById('faqModal');
+            const faqList = document.getElementById('faqList');
+
+            fetch('/get_faqs')
+                .then(response => response.json())
+                .then(data => {
+                    faqList.innerHTML = '';
+                    data.questions.forEach((q, index) => {
+                        const item = document.createElement('div');
+                        item.className = 'faq-item';
+                        item.innerHTML = `<span class="faq-number">${index + 1}</span> ${escapeHtml(q)}`;
+                        item.onclick = () => {
+                            closeFAQs();
+                            document.getElementById('userInput').value = q;
+                            sendMessage();
+                        };
+                        faqList.appendChild(item);
+                    });
+                    modal.classList.add('active');
+                });
+        }
+
+        function closeFAQs() {
+            document.getElementById('faqModal').classList.remove('active');
+        }
+
+        function closeFAQModal(event) {
+            if (event.target === event.currentTarget) {
+                closeFAQs();
+            }
+        }
+
+        // Focus input on load
+        window.onload = () => document.getElementById('userInput').focus();
+    </script>
+</body>
+</html>

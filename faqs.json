@@ -1,0 +1,88 @@
+{
+    "faqs": [
+        {
+            "question": "What is your return policy? How to return refund money back",
+            "answer": "You can return any item within 30 days of purchase. Items must be in their original packaging and unused condition. Please contact our support team to initiate a return."
+        },
+        {
+            "question": "How do I track my order? Where is my package shipment delivery status",
+            "answer": "You can track your order by logging into your account and visiting the 'My Orders' section. You will also receive a tracking link via email once your order has been shipped."
+        },
+        {
+            "question": "What payment methods do you accept? How can I pay credit card debit PayPal cash",
+            "answer": "We accept Visa, MasterCard, American Express, PayPal, and Apple Pay. All transactions are secured with SSL encryption."
+        },
+        {
+            "question": "How long does shipping take? When will my order arrive delivery time days",
+            "answer": "Standard shipping takes 5-7 business days. Express shipping takes 2-3 business days. International shipping may take 10-15 business days depending on the destination."
+        },
+        {
+            "question": "Do you offer free shipping delivery charges cost",
+            "answer": "Yes! We offer free standard shipping on all orders over $50. Orders under $50 have a flat shipping rate of $4.99."
+        },
+        {
+            "question": "How do I contact customer support service help phone email",
+            "answer": "You can reach our customer support team via email at support@example.com, by phone at 1-800-123-4567 (Mon-Fri, 9 AM - 6 PM EST), or through our live chat on the website."
+        },
+        {
+            "question": "Can I cancel my order cancellation",
+            "answer": "You can cancel your order within 24 hours of placing it. After that, the order may have already been processed for shipping. Please contact support immediately if you need to cancel."
+        },
+        {
+            "question": "Do you have a loyalty rewards program points",
+            "answer": "Yes! Our rewards program lets you earn 1 point for every dollar spent. Once you reach 100 points, you get a $10 discount on your next purchase. Sign up is free!"
+        },
+        {
+            "question": "What is your warranty policy guarantee broken defective",
+            "answer": "All our products come with a 1-year manufacturer warranty. This covers defects in materials and workmanship. Damage from misuse or accidents is not covered."
+        },
+        {
+            "question": "How do I reset my password forgot login account",
+            "answer": "Click on 'Forgot Password' on the login page. Enter your registered email address and we'll send you a password reset link. The link expires in 24 hours."
+        },
+        {
+            "question": "Do you offer international shipping worldwide countries abroad",
+            "answer": "Yes, we ship to over 50 countries worldwide. International shipping rates and delivery times vary by destination. Customs duties and taxes may apply."
+        },
+        {
+            "question": "How do I apply a discount code coupon promo voucher",
+            "answer": "Enter your discount code in the 'Promo Code' field at checkout and click 'Apply'. The discount will be reflected in your order total. Only one promo code can be used per order."
+        },
+        {
+            "question": "What are your store hours timing open close",
+            "answer": "Our physical stores are open Monday to Saturday from 10 AM to 9 PM, and Sunday from 11 AM to 6 PM. Holiday hours may vary."
+        },
+        {
+            "question": "Do you offer gift cards vouchers present",
+            "answer": "Yes! We offer digital gift cards in denominations of $25, $50, $100, and $200. Gift cards never expire and can be used for any product on our website."
+        },
+        {
+            "question": "How do I create an account sign up register new user",
+            "answer": "Click on 'Sign Up' at the top right of our website. Fill in your name, email address, and create a password. You'll receive a confirmation email to verify your account."
+        },
+        {
+            "question": "What is your exchange policy swap replace size color",
+            "answer": "You can exchange items within 30 days of purchase for a different size or color. The item must be unused and in original packaging. Exchanges are free of charge."
+        },
+        {
+            "question": "Do you price match lower cheaper competitor",
+            "answer": "Yes, we offer price matching! If you find the same product at a lower price from an authorized retailer, we'll match that price. Contact support with proof of the lower price."
+        },
+        {
+            "question": "How do I leave a product review rating feedback comment",
+            "answer": "Go to the product page and scroll down to the reviews section. Click 'Write a Review', rate the product from 1-5 stars, and share your experience. You must be logged in to leave a review."
+        },
+        {
+            "question": "What if my item arrives damaged broken defective wrong",
+            "answer": "If your item arrives damaged, please contact us within 48 hours with photos of the damage. We will arrange a free replacement or full refund immediately."
+        },
+        {
+            "question": "Do you have a mobile app iOS Android download",
+            "answer": "Yes! Our mobile app is available for both iOS and Android. Download it from the App Store or Google Play Store for exclusive deals and easy shopping on the go."
+        },
+        {
+    "question": "What payment methods do you accept? How can I pay credit card debit PayPal cash",
+    "answer": "We accept Visa, MasterCard, American Express, PayPal, and Apple Pay. All transactions are secured with SSL encryption."
+}
+    ]
+}
